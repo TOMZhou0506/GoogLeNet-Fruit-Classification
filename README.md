@@ -146,9 +146,15 @@ GoogLeNet-Fruit-Classification/
 
 The repository ships the optimized model and its preprocessing files. The three plots use the original checkpoint histories. The earlier weights, full checkpoints and datasets stay local.
 
+## Dataset sources and acknowledgments
+
+**Fruits-360 · Experiment 1.** Thank you to Mihai Oltean for photographing fruit from multiple angles and sharing the collection. I selected five classes from the 100 × 100 release: Apple Red 1, Banana 1, Grape White 1, Orange 1 and Pear 1. [Official repository](https://github.com/fruits-360/fruits-360-100x100) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+**FruitVision V2 · Experiments 2 and 3.** Thank you to Md Hasan Imam Bijoy, Syeda Zarin Tasnim, Syed Ali Awsaf and Md Zahid Hasan for collecting, labeling and sharing the images. Their condition labels made it possible to distinguish errors in fruit identification from errors in condition recognition. [Project on GitHub](https://github.com/HiBijoy143/FruitVision-Dataset) · [Mendeley Data, 2025](https://data.mendeley.com/datasets/xkbjx8959c/2) · [DOI 10.17632/xkbjx8959c.2](https://doi.org/10.17632/xkbjx8959c.2) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
 ## Reproduce the FruitVision split
 
-Download [FruitVision V2](https://data.mendeley.com/datasets/xkbjx8959c/2) ([project page](https://github.com/HiBijoy143/FruitVision-Dataset), CC BY-NC-ND 4.0). Extract only the 10,154 original images under `FruitsData2/Fruits Original/<fruit>/<condition>/`. Excluding pre-generated augmentations avoids putting transformed copies into different splits.
+Download [FruitVision V2](https://data.mendeley.com/datasets/xkbjx8959c/2). Extract only the 10,154 original images under `FruitsData2/Fruits Original/<fruit>/<condition>/`. Excluding pre-generated augmentations avoids putting transformed copies into different splits.
 
 Save the following as `prepare_split.py` in the repository root and run it once with empty output directories. A single seeded generator shuffles sorted filenames within each class in [classes.json](classes.json) order. This reproduces the local test filenames for all 15 classes.
 

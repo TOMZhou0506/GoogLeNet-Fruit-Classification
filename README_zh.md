@@ -146,9 +146,15 @@ GoogLeNet-Fruit-Classification/
 
 仓库提供优化版权重及其预处理配置。三张曲线来自各次实验的原始断点记录。早期权重、完整断点和数据集保存在本地。
 
+## 数据来源与致谢
+
+**Fruits-360 · 实验一。** 感谢 Mihai Oltean 从多个角度拍摄水果并公开分享数据。本项目从 100 × 100 版本中选取了五个类别：Apple Red 1、Banana 1、Grape White 1、Orange 1 和 Pear 1。[官方仓库](https://github.com/fruits-360/fruits-360-100x100) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+**FruitVision V2 · 实验二与实验三。** 感谢 Md Hasan Imam Bijoy、Syeda Zarin Tasnim、Syed Ali Awsaf 和 Md Zahid Hasan 采集、标注并分享这些图片。借助他们提供的状态标签，本项目得以分别分析水果种类识别错误和同种水果的状态识别错误。[GitHub 项目主页](https://github.com/HiBijoy143/FruitVision-Dataset) · [Mendeley Data，2025 年](https://data.mendeley.com/datasets/xkbjx8959c/2) · [DOI 10.17632/xkbjx8959c.2](https://doi.org/10.17632/xkbjx8959c.2) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
 ## 复现 FruitVision 数据划分
 
-下载 [FruitVision V2](https://data.mendeley.com/datasets/xkbjx8959c/2)（[项目主页](https://github.com/HiBijoy143/FruitVision-Dataset)，CC BY-NC-ND 4.0）。仅将 10,154 张原图解压至 `FruitsData2/Fruits Original/<fruit>/<condition>/`。排除预先生成的增强图片，可避免同一原图的增强版本散落到不同子集。
+下载 [FruitVision V2](https://data.mendeley.com/datasets/xkbjx8959c/2)。仅将 10,154 张原图解压至 `FruitsData2/Fruits Original/<fruit>/<condition>/`。排除预先生成的增强图片，可避免同一原图的增强版本散落到不同子集。
 
 将下列代码保存为仓库根目录的 `prepare_split.py`，在输出目录为空时运行一次。按 [classes.json](classes.json) 的顺序遍历类别，所有类别共用同一个固定种子的随机数生成器，逐类打乱已排序的文件名。已核对 15 类测试文件名与本地实验一致。
 
