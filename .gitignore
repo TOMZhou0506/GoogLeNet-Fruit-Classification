@@ -1,0 +1,10 @@
+/FruitsData1/
+/FruitsData2/
+/model/last_checkpoint.pth
+/model/fruits360_archive/
+/model/fruitsdata2_baseline_archive/
+/model/*.tmp
+/classes.json.tmp
+.idea/
+__pycache__/
+.DS_Store
